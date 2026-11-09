@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cxdkj0ke6yv38"]
+
+[ext_resource type="Script" uid="uid://mmgv4updcx4d" path="res://scenes/player/yarn.gd" id="1_script"]
+[ext_resource type="SpriteFrames" uid="uid://ch3lfciq7apdj" path="res://assets/sprites/yarn_frames.tres" id="2_frames"]
+[ext_resource type="Script" uid="uid://b4rstftiwpj7a" path="res://scripts/fsm/fsm.gd" id="3_fsm"]
+[ext_resource type="Script" uid="uid://ca861q5gg21f0" path="res://scenes/player/states/yarn/yarn_placed.gd" id="4_placed"]
+[ext_resource type="Script" uid="uid://b7xsk1kq1n6r4" path="res://scenes/player/states/yarn/yarn_wet.gd" id="5_wet"]
+[ext_resource type="Script" uid="uid://ducadvpcr0ixs" path="res://scenes/player/states/yarn/yarn_exploding.gd" id="6_exploding"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yarn"]
+size = Vector2(16, 16)
+
+[node name="Yarn" type="CharacterBody2D" unique_id=763343682 groups=["yarn_bombs"]]
+collision_layer = 4
+collision_mask = 5
+script = ExtResource("1_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=321390963]
+position = Vector2(2.207, -2.207)
+scale = Vector2(0.552, 0.552)
+sprite_frames = ExtResource("2_frames")
+animation = &"explode"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=649142078]
+shape = SubResource("RectangleShape2D_yarn")
+
+[node name="States" type="Node" parent="." unique_id=1252505630 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("3_fsm")
+initial_state = NodePath("Placed")
+
+[node name="Placed" type="Node" parent="States" unique_id=650845227]
+script = ExtResource("4_placed")
+
+[node name="Wet" type="Node" parent="States" unique_id=1985482077]
+script = ExtResource("5_wet")
+
+[node name="Exploding" type="Node" parent="States" unique_id=280042444]
+script = ExtResource("6_exploding")

@@ -1,0 +1,193 @@
+[gd_scene format=3 uid="uid://cb5y000ktest1"]
+
+[ext_resource type="Script" uid="uid://bpn77p5k3oqo8" path="res://scenes/test_scene.gd" id="1_test_script"]
+[ext_resource type="PackedScene" uid="uid://dg7dfhxf65ock" path="res://scenes/player/player.tscn" id="2_player_scene"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(1400, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_left"]
+size = Vector2(40, 800)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_right"]
+size = Vector2(40, 800)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plat1"]
+size = Vector2(120, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plat2"]
+size = Vector2(140, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plat3"]
+size = Vector2(160, 20)
+
+[node name="TestScene" type="Node2D" unique_id=810728287]
+script = ExtResource("1_test_script")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1958715147]
+offset_left = -807.0
+offset_top = -603.0
+offset_right = 1593.0
+offset_bottom = 797.0
+mouse_filter = 2
+color = Color(0.105882, 0.129412, 0.188235, 1)
+
+[node name="Environment" type="StaticBody2D" parent="." unique_id=697449198]
+
+[node name="FloorVisual" type="ColorRect" parent="Environment" unique_id=947361645]
+offset_left = -400.0
+offset_top = 370.0
+offset_right = 1000.0
+offset_bottom = 410.0
+mouse_filter = 2
+color = Color(0.164706, 0.2, 0.290196, 1)
+
+[node name="FloorTopLine" type="ColorRect" parent="Environment" unique_id=667821129]
+offset_left = -400.0
+offset_top = 370.0
+offset_right = 1000.0
+offset_bottom = 372.0
+mouse_filter = 2
+color = Color(0.219608, 0.741176, 0.972549, 1)
+
+[node name="FloorCollision" type="CollisionShape2D" parent="Environment" unique_id=1962090679]
+position = Vector2(300, 390)
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="WallLeftVisual" type="ColorRect" parent="Environment" unique_id=1525245500]
+offset_left = -400.0
+offset_top = -400.0
+offset_right = -360.0
+offset_bottom = 400.0
+mouse_filter = 2
+color = Color(0.133333, 0.160784, 0.231373, 1)
+
+[node name="WallLeftCollision" type="CollisionShape2D" parent="Environment" unique_id=1172235675]
+position = Vector2(-380, 0)
+shape = SubResource("RectangleShape2D_wall_left")
+
+[node name="WallRightVisual" type="ColorRect" parent="Environment" unique_id=489229606]
+offset_left = 960.0
+offset_top = -400.0
+offset_right = 1000.0
+offset_bottom = 400.0
+mouse_filter = 2
+color = Color(0.133333, 0.160784, 0.231373, 1)
+
+[node name="WallRightCollision" type="CollisionShape2D" parent="Environment" unique_id=1138687493]
+position = Vector2(980, 0)
+shape = SubResource("RectangleShape2D_wall_right")
+
+[node name="Plat1Visual" type="ColorRect" parent="Environment" unique_id=1887949588]
+offset_left = 40.0
+offset_top = 300.0
+offset_right = 160.0
+offset_bottom = 320.0
+mouse_filter = 2
+color = Color(0.2, 0.254902, 0.333333, 1)
+
+[node name="Plat1Line" type="ColorRect" parent="Environment" unique_id=71075404]
+offset_left = 40.0
+offset_top = 300.0
+offset_right = 160.0
+offset_bottom = 302.0
+mouse_filter = 2
+color = Color(0.380392, 0.819608, 0.984314, 1)
+
+[node name="Plat1Collision" type="CollisionShape2D" parent="Environment" unique_id=1118512807]
+position = Vector2(100, 310)
+shape = SubResource("RectangleShape2D_plat1")
+
+[node name="Plat2Visual" type="ColorRect" parent="Environment" unique_id=967920062]
+offset_left = 430.0
+offset_top = 230.0
+offset_right = 570.0
+offset_bottom = 250.0
+mouse_filter = 2
+color = Color(0.2, 0.254902, 0.333333, 1)
+
+[node name="Plat2Line" type="ColorRect" parent="Environment" unique_id=1281093447]
+offset_left = 430.0
+offset_top = 230.0
+offset_right = 570.0
+offset_bottom = 232.0
+mouse_filter = 2
+color = Color(0.380392, 0.819608, 0.984314, 1)
+
+[node name="Plat2Collision" type="CollisionShape2D" parent="Environment" unique_id=949525084]
+position = Vector2(500, 240)
+shape = SubResource("RectangleShape2D_plat2")
+
+[node name="Plat3Visual" type="ColorRect" parent="Environment" unique_id=172170137]
+offset_left = 170.0
+offset_top = 150.0
+offset_right = 330.0
+offset_bottom = 170.0
+mouse_filter = 2
+color = Color(0.278431, 0.333333, 0.411765, 1)
+
+[node name="Plat3Line" type="ColorRect" parent="Environment" unique_id=600293284]
+offset_left = 170.0
+offset_top = 150.0
+offset_right = 330.0
+offset_bottom = 152.0
+mouse_filter = 2
+color = Color(0.980392, 0.701961, 0.329412, 1)
+
+[node name="Plat3Collision" type="CollisionShape2D" parent="Environment" unique_id=586749302]
+position = Vector2(250, 160)
+shape = SubResource("RectangleShape2D_plat3")
+
+[node name="Player" parent="." unique_id=2046991986 instance=ExtResource("2_player_scene")]
+position = Vector2(300, 350)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=899141838]
+zoom = Vector2(3, 3)
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1777944487]
+
+[node name="Panel" type="Panel" parent="UI" unique_id=1363776214]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 100.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Panel" unique_id=1517464047]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = -12.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TitleLabel" type="Label" parent="UI/Panel/VBoxContainer" unique_id=1003410468]
+layout_mode = 2
+text = "🐱 MEOOW - TEST CƠ CHẾ NỔ LEN"
+
+[node name="StatusLabel" type="Label" parent="UI/Panel" unique_id=912474984]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -620.0
+offset_top = -12.0
+offset_right = -16.0
+offset_bottom = 12.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 14
+text = "Trạng thái: SẴN SÀNG ĐẶT LEN (Click Chuột Trái)"
+horizontal_alignment = 2

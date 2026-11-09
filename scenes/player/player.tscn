@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dg7dfhxf65ock"]
+
+[ext_resource type="Script" uid="uid://ck3s63d3i5p2i" path="res://scenes/player/player.gd" id="1_script"]
+[ext_resource type="SpriteFrames" uid="uid://06jd21vs06fw" path="res://assets/sprites/cat_frames.tres" id="2_frames"]
+[ext_resource type="Script" uid="uid://b4rstftiwpj7a" path="res://scripts/fsm/fsm.gd" id="3_fsm"]
+[ext_resource type="Script" uid="uid://bfwr3m0me7hq2" path="res://scenes/player/states/cat/cat_idle.gd" id="4_idle"]
+[ext_resource type="Script" uid="uid://dq4ctl7vmcpdd" path="res://scenes/player/states/cat/cat_walk.gd" id="5_walk"]
+[ext_resource type="Script" uid="uid://bkovhjmmxoap1" path="res://scenes/player/states/cat/cat_fall.gd" id="6_fall"]
+[ext_resource type="Script" uid="uid://brh10pjt4lklu" path="res://scenes/player/states/cat/cat_launched.gd" id="7_launched"]
+[ext_resource type="Script" uid="uid://bfgeaxw6rr4fk" path="res://scenes/player/states/cat/cat_meow.gd" id="8_meow"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cat"]
+size = Vector2(16, 16)
+
+[node name="Player" type="CharacterBody2D" unique_id=1803007372]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=733202471]
+position = Vector2(0, -2)
+sprite_frames = ExtResource("2_frames")
+animation = &"walk"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=983213616]
+shape = SubResource("RectangleShape2D_cat")
+
+[node name="States" type="Node" parent="." unique_id=1374964860 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("3_fsm")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="States" unique_id=795936328]
+script = ExtResource("4_idle")
+
+[node name="Walk" type="Node" parent="States" unique_id=1890098544]
+script = ExtResource("5_walk")
+
+[node name="Fall" type="Node" parent="States" unique_id=1899432016]
+script = ExtResource("6_fall")
+
+[node name="Launched" type="Node" parent="States" unique_id=459637856]
+script = ExtResource("7_launched")
+
+[node name="Meow" type="Node" parent="States" unique_id=667790206]
+script = ExtResource("8_meow")
