@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Meoow"
-run/main_scene="res://scenes/test_scene.tscn"
+run/main_scene="uid://cb5y000ktest1"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

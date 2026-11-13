@@ -21,9 +21,9 @@ func physics_update(delta: float) -> void:
 				yarn.owner_player.velocity.y = yarn.velocity.y
 				yarn.owner_player.global_position.y = yarn.global_position.y - 16.0
 			elif abs(yarn.dash_hsp) > 50.0:
-				yarn.owner_player.dash_hsp = yarn.dash_hsp
-				yarn.owner_player.velocity.x = yarn.dash_hsp
+				yarn.owner_player.apply_knockback(Vector2(yarn.dash_hsp, 0.0))
 				yarn.owner_player.global_position.x = yarn.global_position.x
+				yarn.owner_player.global_position.y = yarn.global_position.y - 16.0
 	
 	if yarn.is_on_ceiling() and yarn.velocity.y < 0.0:
 		yarn.velocity.y = 0.0
@@ -58,10 +58,9 @@ func physics_update(delta: float) -> void:
 			var p_dx: float = yarn.owner_player.global_position.x - yarn.global_position.x
 			var p_dy_ground: float = abs(yarn.owner_player.global_position.y - yarn.global_position.y)
 			if p_dy_ground <= 6.0 and sign(p_dx) == dash_dir and abs(p_dx) <= 20.0:
-				yarn.owner_player.dash_hsp = yarn.dash_hsp
-				yarn.owner_player.velocity.x = yarn.dash_hsp
-				yarn.owner_player.velocity.y = 0.0
+				yarn.owner_player.apply_knockback(Vector2(yarn.dash_hsp, 0.0))
 				yarn.owner_player.global_position.x = yarn.global_position.x + (dash_dir * 16.0)
+				yarn.owner_player.global_position.y = yarn.global_position.y
 		
 		for i in yarn.get_slide_collision_count():
 			var col: KinematicCollision2D = yarn.get_slide_collision(i)

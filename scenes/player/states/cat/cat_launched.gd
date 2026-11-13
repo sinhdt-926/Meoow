@@ -26,8 +26,6 @@ func physics_update(delta: float) -> void:
 		player.dash_hsp = move_toward(player.dash_hsp, 0.0, player.DASH_FRICTION * delta)
 		if input_x != 0.0:
 			player.animated_sprite.flip_h = (input_x < 0.0)
-		if player.is_on_terrain_wall():
-			player.dash_hsp = 0.0
 	else:
 		# 2. Xung lực nhảy thẳng đứng (BombJump) hoặc Dash ngang đã giảm tốc:
 		# Cho phép người chơi điều khiển lượn trái/phải trên không để đáp lên bục
@@ -60,6 +58,20 @@ func physics_update(delta: float) -> void:
 	
 	player.move_and_slide()
 	
+	# Xử lý va chạm tường & Corner Correction (Ledge Assist) khi Dash ngang:
+	# Nếu chân mèo chỉ bị cấn vào mép gạch trên cùng khoảng 1-6 pixel, tự động nâng mèo lên sàn
+	if abs(player.dash_hsp) > 0.0 and player.is_on_terrain_wall():
+		var dash_dir: float = sign(player.dash_hsp)
+		var snapped: bool = false
+		for step_up in [2.0, 4.0, 6.0]:
+			var test_transform: Transform2D = player.global_transform.translated(Vector2(0.0, -step_up))
+			if not player.test_move(test_transform, Vector2(dash_dir * 2.0, 0.0)):
+				player.global_position.y -= step_up
+				snapped = true
+				break
+		if not snapped:
+			player.dash_hsp = 0.0
+	
 	# Truyền xung lực dash khi húc vào cuộn len phía trước
 	for i in player.get_slide_collision_count():
 		var col: KinematicCollision2D = player.get_slide_collision(i)
@@ -71,6 +83,7 @@ func physics_update(delta: float) -> void:
 					collider.velocity.x = player.dash_hsp
 					collider.velocity.y = 0.0
 					collider.global_position.x = player.global_position.x + sign(player.dash_hsp) * 16.0
+					collider.global_position.y = player.global_position.y
 
 ## Lấy hướng nhập từ bàn phím.
 func _get_input_x() -> float:

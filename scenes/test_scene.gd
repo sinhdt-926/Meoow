@@ -1,11 +1,26 @@
 extends Node2D
 
 @onready var player: CatPlayer = $Player
+@onready var camera: RoomCamera = $Camera2D
 @onready var status_label: Label = $UI/Panel/StatusLabel
+@onready var title_label: Label = $UI/Panel/VBoxContainer/TitleLabel
 
 func _ready() -> void:
 	if player:
 		player.yarn_slots_updated.connect(_on_yarn_slots_updated)
+	if camera:
+		camera.room_changed.connect(_on_room_changed)
+	_update_title_label()
+
+func _update_title_label() -> void:
+	if not title_label:
+		return
+	var mode_str = "INSTANT (Chuẩn Öoo)" if (camera and camera.transition_mode == RoomCamera.TransitionMode.INSTANT) else "SMOOTH SLIDE"
+	var room_str = "(%d, %d)" % [camera.current_room.x, camera.current_room.y] if camera else "(0, 0)"
+	title_label.text = "🐱 MEOOW • CAMERA: %s [Phím T để đổi] • Phòng: %s • [R]: Reset" % [mode_str, room_str]
+
+func _on_room_changed(_old_room: Vector2i, _new_room: Vector2i) -> void:
+	_update_title_label()
 
 func _on_yarn_slots_updated(slot_data: Array) -> void:
 	if not status_label:
@@ -47,7 +62,19 @@ func _on_yarn_slots_updated(slot_data: Array) -> void:
 		status_label.modulate = Color(0.3, 0.9, 0.5) # Xanh lá sẵn sàng
 
 func _unhandled_input(event: InputEvent) -> void:
-	# Phím R để reset lại vị trí mèo và dọn dẹp các cuộn len
-	if event is InputEventKey and event.is_pressed() and event.keycode == KEY_R:
-		if player:
-			player.reset_player(Vector2(300, 340))
+	if event is InputEventKey and event.is_pressed() and not event.is_echo():
+		# Phím R để reset lại vị trí mèo và dọn dẹp các cuộn len
+		if event.keycode == KEY_R:
+			if player:
+				player.reset_player(Vector2(300, 340))
+			if camera:
+				camera.snap_to_target()
+				_update_title_label()
+		# Phím T để chuyển đổi chế độ Camera giữa Instant (Öoo gốc) và Smooth Slide
+		elif event.keycode == KEY_T:
+			if camera:
+				if camera.transition_mode == RoomCamera.TransitionMode.INSTANT:
+					camera.transition_mode = RoomCamera.TransitionMode.SMOOTH_SLIDE
+				else:
+					camera.transition_mode = RoomCamera.TransitionMode.INSTANT
+				_update_title_label()
