@@ -2,8 +2,8 @@ extends Node2D
 
 @onready var player: CatPlayer = $Player
 @onready var camera: RoomCamera = $Camera2D
-@onready var status_label: Label = $UI/Panel/StatusLabel
-@onready var title_label: Label = $UI/Panel/VBoxContainer/TitleLabel
+@onready var status_label: Label = get_node_or_null("UI/Panel/StatusLabel")
+@onready var title_label: Label = get_node_or_null("UI/Panel/VBoxContainer/TitleLabel")
 
 func _ready() -> void:
 	if player:

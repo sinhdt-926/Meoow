@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://ducadvpcr0ixs" path="res://scenes/player/states/yarn/yarn_exploding.gd" id="6_exploding"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yarn"]
-size = Vector2(16, 16)
+size = Vector2(24, 24)
 
 [node name="Yarn" type="CharacterBody2D" unique_id=763343682 groups=["yarn_bombs"]]
 collision_layer = 4
@@ -16,8 +16,7 @@ collision_mask = 5
 script = ExtResource("1_script")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=321390963]
-position = Vector2(2.207, -2.207)
-scale = Vector2(0.552, 0.552)
+position = Vector2(4, -4)
 sprite_frames = ExtResource("2_frames")
 animation = &"explode"
 autoplay = "idle"

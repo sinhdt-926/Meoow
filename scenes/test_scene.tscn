@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bpn77p5k3oqo8" path="res://scenes/test_scene.gd" id="1_test_script"]
 [ext_resource type="PackedScene" uid="uid://dg7dfhxf65ock" path="res://scenes/player/player.tscn" id="2_player_scene"]
 [ext_resource type="Script" uid="uid://bqybd8o3sd572" path="res://scripts/room_camera.gd" id="3_camera_script"]
-[ext_resource type="TileSet" uid="uid://5ooda7d45nnj" path="res://assets/tileset/tileset.tres" id="4_7ddre"]
+[ext_resource type="TileSet" path="res://assets/tileset/tileset.tres" id="4_7ddre"]
 
 [node name="TestScene" type="Node2D" unique_id=810728287]
 script = ExtResource("1_test_script")
@@ -20,7 +20,6 @@ color = Color(0.105882, 0.129412, 0.188235, 1)
 position = Vector2(549, 154)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=899141838]
-zoom = Vector2(3, 3)
 script = ExtResource("3_camera_script")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1807231918]

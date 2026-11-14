@@ -19,16 +19,16 @@ var owner_player: CharacterBody2D = null
 var hit_stop_timer: float = 0.0
 
 @export_group("Physics")
-@export var gravity: float = 360.0
-@export var max_fall_speed: float = 180.0
-@export var friction: float = 700.0
+@export var gravity: float = 720.0
+@export var max_fall_speed: float = 360.0
+@export var friction: float = 1400.0
 
 var dash_hsp: float = 0.0
-const DASH_FRICTION: float = 720.0
+const DASH_FRICTION: float = 1440.0
 
 @export_group("Launch Forces")
-@export var launch_up_force: float = 252.0
-@export var launch_side_force: float = 360.0
+@export var launch_up_force: float = 504.0
+@export var launch_side_force: float = 720.0
 
 ## Khởi tạo nhóm, lớp va chạm và hiển thị ban đầu của quả len.
 func _ready() -> void:
@@ -37,7 +37,7 @@ func _ready() -> void:
 	collision_mask = 5
 	update_visual_order()
 	floor_stop_on_slope = true
-	floor_snap_length = 6.0
+	floor_snap_length = 12.0
 	floor_constant_speed = true
 
 ## Tạm dừng xử lý vật lý trong khoảng thời gian nhất định để tạo hiệu ứng dừng hình khi nổ.
@@ -77,9 +77,9 @@ func update_visual_order() -> void:
 	if not is_inside_tree() or animated_sprite == null or is_exploding:
 		return
 	
-	animated_sprite.position = Vector2(2.207, -2.207)
+	animated_sprite.position = Vector2(4.0, -4.0)
 	animated_sprite.offset = Vector2.ZERO
-	animated_sprite.scale = Vector2(0.552, 0.552)
+	animated_sprite.scale = Vector2(1.0, 1.0)
 	if order_index == 1:
 		animated_sprite.play("idle")
 	else:
@@ -108,8 +108,8 @@ func _execute_detonate() -> void:
 				_apply_blast_to_target(other)
 	if animated_sprite:
 		animated_sprite.position = Vector2(0, 0)
-		animated_sprite.offset = Vector2(0, -39)
-		animated_sprite.scale = Vector2(0.552, 0.552)
+		animated_sprite.offset = Vector2(0, -24)
+		animated_sprite.scale = Vector2(1.0, 1.0)
 		animated_sprite.play("explode")
 		await animated_sprite.animation_finished
 	exploded.emit()
@@ -119,17 +119,17 @@ func _execute_detonate() -> void:
 func _has_entity_on_top(target: CharacterBody2D) -> bool:
 	if target != owner_player and owner_player and is_instance_valid(owner_player):
 		var p_dx: float = abs(owner_player.global_position.x - target.global_position.x)
-		if p_dx <= 15.5 and owner_player.global_position.y < target.global_position.y:
+		if p_dx <= 24.0 and owner_player.global_position.y < target.global_position.y:
 			var p_dy: float = target.global_position.y - owner_player.global_position.y
-			if p_dy >= 8.0 and p_dy <= 22.0:
+			if p_dy >= 14.0 and p_dy <= 36.0:
 				return true
 	
 	for other in get_tree().get_nodes_in_group("yarn_bombs"):
 		if other != target and other != self and is_instance_valid(other) and other is YarnBomb and not other.is_exploding:
 			var y_dx: float = abs(other.global_position.x - target.global_position.x)
-			if y_dx <= 15.5 and other.global_position.y < target.global_position.y:
+			if y_dx <= 24.0 and other.global_position.y < target.global_position.y:
 				var y_dy: float = target.global_position.y - other.global_position.y
-				if y_dy >= 8.0 and y_dy <= 22.0:
+				if y_dy >= 14.0 and y_dy <= 36.0:
 					return true
 	return false
 
@@ -142,13 +142,13 @@ func _apply_blast_to_target(target: CharacterBody2D) -> void:
 	var dist_y: float = abs(dy)
 	
 	# Bỏ qua nếu mục tiêu nằm quá xa tâm nổ ở cả 2 trục
-	if dist_x > 28.0 or dist_y > 28.0:
+	if dist_x > 56.0 or dist_y > 56.0:
 		return
 	
 	# Phân loại theo trục ưu thế (Dominant Axis) để tránh trường hợp rơi cạnh nhau bị nổ nhầm thành nổ cắm xuống
 	if dist_x >= dist_y:
 		# TRỤC NGANG ƯU THẾ (Bên Trái hoặc Bên Phải):
-		if dist_x >= 4.0 and dist_x <= 28.0 and dist_y <= 16.5:
+		if dist_x >= 8.0 and dist_x <= 56.0 and dist_y <= 33.0:
 			var side_dir: float = sign(dx)
 			target.apply_knockback(Vector2(side_dir * launch_side_force, 0.0))
 			if target.has_method("apply_hit_stop"):
@@ -156,7 +156,7 @@ func _apply_blast_to_target(target: CharacterBody2D) -> void:
 			return
 	else:
 		# TRỤC DỌC ƯU THẾ (Phía Trên hoặc Phía Dưới):
-		if dist_y >= 4.0 and dist_y <= 28.0 and dist_x <= 16.5:
+		if dist_y >= 8.0 and dist_y <= 56.0 and dist_x <= 33.0:
 			if dy < 0.0:
 				# HỘP TRÊN (TOP ZONE):
 				var has_stacked: bool = _has_entity_on_top(target)
