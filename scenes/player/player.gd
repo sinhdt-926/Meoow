@@ -2,11 +2,11 @@ extends CharacterBody2D
 class_name CatPlayer
 
 @export_group("Movement")
-@export var speed: float = 144.0
+@export var speed: float = 72.0
 
 @export_group("Gravity & Fall")
-@export var gravity: float = 720.0
-@export var max_fall_speed: float = 360.0
+@export var gravity: float = 360.0
+@export var max_fall_speed: float = 180.0
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
@@ -31,7 +31,7 @@ var slot_yarns: Array[YarnBomb] = [null, null]
 var active_yarn_queue: Array[YarnBomb] = []
 
 var dash_hsp: float = 0.0
-const DASH_FRICTION: float = 1440.0
+const DASH_FRICTION: float = 720.0
 var hit_stop_timer: float = 0.0
 
 signal yarn_status_changed(can_place: bool)
@@ -44,7 +44,7 @@ func _ready() -> void:
 	collision_layer = 2
 	collision_mask = 5
 	floor_stop_on_slope = true
-	floor_snap_length = 12.0
+	floor_snap_length = 6.0
 	floor_constant_speed = true
 	_emit_yarn_status()
 
@@ -110,7 +110,7 @@ func can_place_yarn() -> bool:
 	for yarn in get_tree().get_nodes_in_group("yarn_bombs"):
 		if is_instance_valid(yarn) and not yarn.is_exploding:
 			var diff: Vector2 = global_position - yarn.global_position
-			if diff.y >= -40.0 and diff.y <= -14.0 and abs(diff.x) <= 24.0:
+			if diff.y >= -20.0 and diff.y <= -8.0 and abs(diff.x) <= 15.5:
 				return true
 	return false
 
@@ -129,7 +129,7 @@ func place_yarn() -> void:
 		return
 	
 	var space_state = get_world_2d().direct_space_state
-	var ceiling_query = PhysicsRayQueryParameters2D.create(global_position, global_position + Vector2(0.0, -36.0))
+	var ceiling_query = PhysicsRayQueryParameters2D.create(global_position, global_position + Vector2(0.0, -18.0))
 	var exclude_list: Array[RID] = [get_rid()]
 	for y in get_tree().get_nodes_in_group("yarn_bombs"):
 		if is_instance_valid(y):
@@ -139,15 +139,15 @@ func place_yarn() -> void:
 	if not ceiling_hit.is_empty():
 		return
 	
-	var surface_y: float = global_position.y + 12.0
+	var surface_y: float = global_position.y + 8.0
 	for y in get_tree().get_nodes_in_group("yarn_bombs"):
 		if is_instance_valid(y) and not y.is_exploding:
 			var diff: Vector2 = global_position - y.global_position
-			if diff.y >= -40.0 and diff.y <= -14.0 and abs(diff.x) <= 24.0:
-				surface_y = y.global_position.y - 12.0
+			if diff.y >= -20.0 and diff.y <= -8.0 and abs(diff.x) <= 15.5:
+				surface_y = y.global_position.y - 8.0
 				break
 	
-	var spawn_pos: Vector2 = Vector2(global_position.x, surface_y - 12.0)
+	var spawn_pos: Vector2 = Vector2(global_position.x, surface_y - 8.0)
 	var yarn: YarnBomb = yarn_scene.instantiate()
 	yarn.global_position = spawn_pos
 	yarn.owner_player = self
@@ -155,7 +155,7 @@ func place_yarn() -> void:
 	
 	yarn.velocity = Vector2.ZERO
 	yarn.dash_hsp = 0.0
-	global_position.y = spawn_pos.y - 24.0
+	global_position.y = spawn_pos.y - 16.0
 	velocity = Vector2.ZERO
 	dash_hsp = 0.0
 	
