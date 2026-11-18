@@ -23,3 +23,27 @@ mono_crash.*.json
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Plan/spec của superpowers (chỉ dùng cục bộ)
+.claude/superpowers/
+.claude/
+
+studio-tests/
+
+# Tài liệu nội bộ, chưa công bố
+local/
+/CLAUDE.md
+/design/CLAUDE.md
+/src/CLAUDE.md
+production/session-logs/
+
+# File của template Claude Code Game Studios (không thuộc game)
+.github/
+LICENSE
+/docs/CLAUDE.md
+docs/engine-reference/
+docs/COLLABORATIVE-DESIGN-PRINCIPLE.md
+docs/WORKFLOW-GUIDE.md
+docs/migration-guide-v1.1.md
+docs/skill-flow-diagrams.md
+docs/README.md
