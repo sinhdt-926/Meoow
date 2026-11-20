@@ -12,6 +12,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cat"]
 size = Vector2(24, 20)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
+size = Vector2(18, 14)
+
 [node name="Player" type="CharacterBody2D" unique_id=1803007372]
 collision_layer = 2
 collision_mask = 5
@@ -45,3 +48,10 @@ script = ExtResource("7_launched")
 
 [node name="Meow" type="Node" parent="States" unique_id=667790206]
 script = ExtResource("8_meow")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_hurtbox")

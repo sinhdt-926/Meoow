@@ -10,6 +10,7 @@ class_name CatPlayer
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
+@onready var hurtbox: Area2D = get_node_or_null("Hurtbox")
 @onready var fsm: FSM = _find_fsm()
 
 func _find_fsm() -> FSM:
@@ -33,11 +34,13 @@ var active_yarn_queue: Array[YarnBomb] = []
 var dash_hsp: float = 0.0
 const DASH_FRICTION: float = 840.0
 var hit_stop_timer: float = 0.0
+var _spawn_position: Vector2 = Vector2.ZERO
 
 signal yarn_status_changed(can_place: bool)
 signal yarn_count_changed(current_count: int, max_count: int)
 signal yarn_slots_updated(slot_data: Array)
 signal meow_emitted(origin_position: Vector2)
+signal died
 
 ## Thiết lập va chạm sàn và phát trạng thái slot ban đầu.
 func _ready() -> void:
@@ -46,7 +49,14 @@ func _ready() -> void:
 	floor_stop_on_slope = true
 	floor_snap_length = 6.0
 	floor_constant_speed = true
+	_spawn_position = global_position
+	if hurtbox:
+		hurtbox.body_entered.connect(_on_hurtbox_body_entered)
 	_emit_yarn_status()
+
+func _on_hurtbox_body_entered(_body: Node2D) -> void:
+	died.emit()
+	call_deferred("reset_player", _spawn_position)
 
 ## Tạm dừng xử lý vật lý trong một khoảng thời gian ngắn để tạo hiệu ứng dừng hình khi va chạm/nổ.
 func apply_hit_stop(duration: float = 8.0 / 60.0) -> void:
