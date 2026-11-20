@@ -1,0 +1,35 @@
+[gd_resource type="TileSet" format=3 uid="uid://b4q515v7h51sh"]
+
+[ext_resource type="Texture2D" uid="uid://dsnp4ve8n2kra" path="res://assets/Sewers/32x32/tiles/tiles_sewage.png" id="1_1n6td"]
+[ext_resource type="Texture2D" uid="uid://b2tye5os2bl4s" path="res://assets/Sewers/32x32/tiles/tiles_toxic.png" id="2_ltdne"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ycyfv"]
+texture = ExtResource("1_1n6td")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0xlme"]
+texture = ExtResource("2_ltdne")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+
+[resource]
+tile_size = Vector2i(32, 32)
+sources/2 = SubResource("TileSetAtlasSource_0xlme")
+sources/11 = SubResource("TileSetAtlasSource_ycyfv")
