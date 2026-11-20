@@ -16,7 +16,7 @@ collision_mask = 5
 script = ExtResource("1_script")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=321390963]
-position = Vector2(2.207, -2.207)
+position = Vector2(0, -2.5)
 scale = Vector2(0.552, 0.552)
 sprite_frames = ExtResource("2_frames")
 animation = &"explode"
