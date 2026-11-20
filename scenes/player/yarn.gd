@@ -106,6 +106,12 @@ func _execute_detonate() -> void:
 		for other in other_yarns:
 			if other != self and is_instance_valid(other) and other is YarnBomb and not other.is_exploding:
 				_apply_blast_to_target(other)
+		for receiver in get_tree().get_nodes_in_group("blast_receivers"):
+			if is_instance_valid(receiver) and receiver.has_method("on_blast_hit"):
+				var dx: float = abs(receiver.global_position.x - global_position.x)
+				var dy: float = abs(receiver.global_position.y - global_position.y)
+				if dx <= 44.0 and dy <= 44.0:
+					receiver.on_blast_hit(global_position)
 	if animated_sprite:
 		animated_sprite.position = Vector2(0, 0)
 		animated_sprite.offset = Vector2(0, -39)
