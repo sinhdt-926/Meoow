@@ -82,7 +82,7 @@ func physics_update(delta: float) -> void:
 					collider.dash_hsp = player.dash_hsp
 					collider.velocity.x = player.dash_hsp
 					collider.velocity.y = 0.0
-					collider.global_position.x = player.global_position.x + sign(player.dash_hsp) * 16.0
+					collider.global_position.x = player.global_position.x + sign(player.dash_hsp) * 20.0
 					collider.global_position.y = player.global_position.y
 
 ## Lấy hướng nhập từ bàn phím.
