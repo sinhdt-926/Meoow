@@ -27,7 +27,7 @@ var dash_hsp: float = 0.0
 const DASH_FRICTION: float = 840.0
 
 @export_group("Launch Forces")
-@export var launch_up_force: float = 340.0
+@export var launch_up_force: float = 346.0
 @export var launch_side_force: float = 480.0
 
 ## Khởi tạo nhóm, lớp va chạm và hiển thị ban đầu của quả len.
