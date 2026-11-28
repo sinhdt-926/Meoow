@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://coosdb88as8f3"]
+
+[ext_resource type="Script" uid="uid://oa5amcc8fl6v" path="res://scenes/enemies/giant_rat.gd" id="1_script"]
+[ext_resource type="SpriteFrames" uid="uid://cp08xvkhw5770" path="res://assets/sprites/giant_rat_frames.tres" id="2_frames"]
+[ext_resource type="Script" uid="uid://b4rstftiwpj7a" path="res://scripts/fsm/fsm.gd" id="3_fsm"]
+[ext_resource type="Script" uid="uid://c8ygfmypmcwea" path="res://scenes/enemies/states/giant_rat/rat_idle.gd" id="4_idle"]
+[ext_resource type="Script" uid="uid://bl3ip4s1ql2nc" path="res://scenes/enemies/states/giant_rat/rat_patrol.gd" id="5_patrol"]
+[ext_resource type="Script" uid="uid://ut7bmmhfrk2" path="res://scenes/enemies/states/giant_rat/rat_telegraph.gd" id="6_telegraph"]
+[ext_resource type="Script" uid="uid://747dn0mhs467" path="res://scenes/enemies/states/giant_rat/rat_charge.gd" id="7_charge"]
+[ext_resource type="Script" uid="uid://c4kb5n4norq47" path="res://scenes/enemies/states/giant_rat/rat_stunned.gd" id="8_stunned"]
+[ext_resource type="Script" uid="uid://dg5x06iy2whe6" path="res://scenes/enemies/states/giant_rat/rat_hit.gd" id="9_hit"]
+[ext_resource type="Script" uid="uid://owbtkvcpgk1f" path="res://scenes/enemies/states/giant_rat/rat_die.gd" id="10_die"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(38, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hazard"]
+size = Vector2(30, 20)
+
+[node name="GiantRat" type="CharacterBody2D" unique_id=1854366593]
+collision_layer = 0
+script = ExtResource("1_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1201652050]
+position = Vector2(0, -19.8)
+scale = Vector2(0.45, 0.45)
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=150633348]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="HazardDetector" type="Area2D" parent="." unique_id=1546437692]
+position = Vector2(0, -2)
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HazardDetector" unique_id=982418694]
+position = Vector2(0, -11)
+shape = SubResource("RectangleShape2D_hazard")
+
+[node name="WallCheck" type="RayCast2D" parent="." unique_id=350681298]
+position = Vector2(0, -16)
+target_position = Vector2(21, 0)
+
+[node name="EdgeCheck" type="RayCast2D" parent="." unique_id=1728147137]
+position = Vector2(20, -10)
+target_position = Vector2(0, 16)
+
+[node name="SightRay" type="RayCast2D" parent="." unique_id=702899349]
+position = Vector2(0, -14)
+target_position = Vector2(180, 0)
+collision_mask = 3
+
+[node name="States" type="Node" parent="." unique_id=47521613 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("3_fsm")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="States" unique_id=1046328137]
+script = ExtResource("4_idle")
+
+[node name="Patrol" type="Node" parent="States" unique_id=1069840569]
+script = ExtResource("5_patrol")
+
+[node name="Telegraph" type="Node" parent="States" unique_id=477244067]
+script = ExtResource("6_telegraph")
+
+[node name="Charge" type="Node" parent="States" unique_id=1300116677]
+script = ExtResource("7_charge")
+
+[node name="Stunned" type="Node" parent="States" unique_id=515222620]
+script = ExtResource("8_stunned")
+
+[node name="Hit" type="Node" parent="States" unique_id=2126367999]
+script = ExtResource("9_hit")
+
+[node name="Die" type="Node" parent="States" unique_id=1814387718]
+script = ExtResource("10_die")

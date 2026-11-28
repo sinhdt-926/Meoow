@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c2yg1b3myswta"
-path="res://.godot/imported/P1.png-24b7901ed8072977c54f101ce14cc6b8.ctex"
+uid="uid://b3rwcdm800vrq"
+path="res://.godot/imported/giant_rat_ref_clean.png-95cf1051d93dfaa51aa60bac6922c58c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://docs/01_Docs/levels/P1.png"
-dest_files=["res://.godot/imported/P1.png-24b7901ed8072977c54f101ce14cc6b8.ctex"]
+source_file="res://assets/sprites/giant_rat_ref_clean.png"
+dest_files=["res://.godot/imported/giant_rat_ref_clean.png-95cf1051d93dfaa51aa60bac6922c58c.ctex"]
 
 [params]
 

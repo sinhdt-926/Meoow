@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://baexmonp48ao7"
-path="res://.godot/imported/P2.png-e63ccd6105285b85b53422ce6a3c9048.ctex"
+uid="uid://3l7f7ybiwyn7"
+path="res://.godot/imported/giant_rat_charge.png-342bbae174fa1aeda3059fcae77e92aa.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://docs/01_Docs/levels/P2.png"
-dest_files=["res://.godot/imported/P2.png-e63ccd6105285b85b53422ce6a3c9048.ctex"]
+source_file="res://assets/sprites/giant_rat_charge.png"
+dest_files=["res://.godot/imported/giant_rat_charge.png-342bbae174fa1aeda3059fcae77e92aa.ctex"]
 
 [params]
 
