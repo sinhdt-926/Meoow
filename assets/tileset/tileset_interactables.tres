@@ -1,0 +1,13 @@
+[gd_resource type="TileSet" format=3 uid="uid://qpskrgu6hasd"]
+
+[ext_resource type="PackedScene" path="res://scenes/objects/breakable_crate.tscn" id="1_perm_crate"]
+[ext_resource type="PackedScene" path="res://scenes/objects/respawning_crate.tscn" id="2_resp_crate"]
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_crates"]
+resource_name = "Breakable Crates"
+scenes/1/scene = ExtResource("1_perm_crate")
+scenes/2/scene = ExtResource("2_resp_crate")
+
+[resource]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetScenesCollectionSource_crates")

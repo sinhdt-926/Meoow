@@ -35,6 +35,7 @@ var dash_hsp: float = 0.0
 const DASH_FRICTION: float = 840.0
 var hit_stop_timer: float = 0.0
 var _spawn_position: Vector2 = Vector2.ZERO
+var _is_dying: bool = false
 
 signal yarn_status_changed(can_place: bool)
 signal yarn_count_changed(current_count: int, max_count: int)
@@ -55,6 +56,13 @@ func _ready() -> void:
 	_emit_yarn_status()
 
 func _on_hurtbox_body_entered(_body: Node2D) -> void:
+	die()
+
+## Kích hoạt cái chết của nhân vật (chạm gai, chuột húc hoặc bị thùng hồi phục nghiền) và reset phòng.
+func die() -> void:
+	if _is_dying:
+		return
+	_is_dying = true
 	died.emit()
 	call_deferred("reset_player", _spawn_position)
 
@@ -232,8 +240,9 @@ func apply_knockback(force: Vector2) -> void:
 	if fsm and fsm.states.has("launched"):
 		fsm.transition_to("launched", {"force": force})
 
-## Đặt lại trạng thái nhân vật về vị trí chỉ định, xóa toàn bộ len và đưa FSM về Idle.
+## Đặt lại trạng thái nhân vật về vị trí chỉ định, xóa toàn bộ len, phục hồi các thùng phá hủy và đưa FSM về Idle.
 func reset_player(target_pos: Vector2) -> void:
+	_is_dying = false
 	global_position = target_pos
 	velocity = Vector2.ZERO
 	dash_hsp = 0.0
@@ -251,6 +260,8 @@ func reset_player(target_pos: Vector2) -> void:
 	for y in extra_yarns:
 		if is_instance_valid(y):
 			y.queue_free()
+	
+	get_tree().call_group("resettable_crates", "reset_crate")
 	
 	if fsm:
 		fsm.transition_to("idle")

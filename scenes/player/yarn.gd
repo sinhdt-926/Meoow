@@ -94,6 +94,16 @@ func detonate() -> void:
 	else:
 		_execute_detonate()
 
+## Hủy quả len an toàn khi bị thùng hồi phục nghiền đè (trả slot về cooldown để không kẹt slot).
+func cancel_by_crush() -> void:
+	if is_exploding:
+		return
+	is_exploding = true
+	if collision_shape:
+		collision_shape.set_deferred("disabled", true)
+	exploded.emit()
+	queue_free()
+
 ## Thực thi toàn bộ chu trình nổ: tắt va chạm, hất mục tiêu 4 hướng, chạy anim nổ và giải phóng node.
 func _execute_detonate() -> void:
 	is_exploding = true

@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/objects/breakable_crate.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/Sewers/32x32/props/crate.png" id="2_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/crate_32x32.png" id="2_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_crate"]
 size = Vector2(32, 32)
@@ -11,9 +11,9 @@ collision_mask = 0
 script = ExtResource("1_script")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-scale = Vector2(1.8, 2)
+show_behind_parent = true
+texture_filter = 1
 texture = ExtResource("2_tex")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_crate")
-
