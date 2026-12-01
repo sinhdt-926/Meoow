@@ -181,17 +181,21 @@ func is_too_far_from_patrol(dir: int) -> bool:
 
 ## Kiểm tra đâm tường địa hình theo hướng di chuyển hiện tại.
 func is_hitting_wall(dir: int) -> bool:
+	return get_wall_hit_collider(dir) != null
+
+## Trả về collider tường/cơ chế mà chuột vừa chạm theo hướng dir (ưu tiên va chạm slide rồi tới WallCheck).
+func get_wall_hit_collider(dir: int) -> Object:
 	if is_on_wall():
 		for i in get_slide_collision_count():
 			var col: KinematicCollision2D = get_slide_collision(i)
 			if col.get_normal().x * dir < -0.5:
-				return true
+				return col.get_collider()
 	if wall_check:
 		wall_check.target_position.x = dir * _wall_check_dist
 		wall_check.force_raycast_update()
 		if wall_check.is_colliding():
-			return true
-	return false
+			return wall_check.get_collider()
+	return null
 
 ## Kiểm tra phía trước có bị hụt sàn (mép vực) hay không.
 func is_at_ledge() -> bool:

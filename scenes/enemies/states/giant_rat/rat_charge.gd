@@ -32,8 +32,11 @@ func physics_update(delta: float) -> void:
 	rat.velocity.x = charge_dir * rat.charge_speed
 	rat.move_and_slide()
 	
-	# Chỉ khi đâm trúng tường thật mới vào trạng thái Choáng.
+	# Chỉ khi đâm trúng tường thật (hoặc công tắc tường) mới vào trạng thái Choáng.
 	if rat.is_hitting_wall(charge_dir):
+		var wall_collider: Object = rat.get_wall_hit_collider(charge_dir)
+		if wall_collider and wall_collider.has_method("on_rat_charge_hit"):
+			wall_collider.on_rat_charge_hit(rat, charge_dir)
 		rat.apply_hit_stop(6.0 / 60.0)
 		fsm.transition_to("stunned", {"crash_dir": charge_dir})
 		return

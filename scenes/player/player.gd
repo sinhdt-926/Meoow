@@ -24,6 +24,9 @@ var yarn_scene: PackedScene = preload("res://scenes/player/yarn.tscn")
 const MAX_YARNS: int = 2
 const YARN_COOLDOWN_TIME: float = 0.8
 
+## Số slot cuộn len hiện có (bắt đầu với 1 slot; nhặt cuộn len thứ 2 sẽ mở khóa vĩnh viễn thành 2 slot).
+@export_range(1, 2, 1) var unlocked_yarns: int = 1
+
 enum SlotState { READY, PLACED, COOLDOWN }
 var slot_states: Array[SlotState] = [SlotState.READY, SlotState.READY]
 var slot_cooldowns: Array[float] = [0.0, 0.0]
@@ -40,6 +43,7 @@ var _is_dying: bool = false
 signal yarn_status_changed(can_place: bool)
 signal yarn_count_changed(current_count: int, max_count: int)
 signal yarn_slots_updated(slot_data: Array)
+signal second_yarn_unlocked
 signal meow_emitted(origin_position: Vector2)
 signal died
 
@@ -57,6 +61,21 @@ func _ready() -> void:
 
 func _on_hurtbox_body_entered(_body: Node2D) -> void:
 	die()
+
+## Cập nhật điểm hồi sinh mới khi người chơi đi qua Checkpoint.
+func set_spawn_position(pos: Vector2) -> void:
+	_spawn_position = pos
+
+## Mở khóa vĩnh viễn slot cuộn len thứ 2 (giữ nguyên qua các lần chết/hồi sinh).
+func unlock_second_yarn() -> void:
+	if unlocked_yarns >= MAX_YARNS:
+		return
+	unlocked_yarns = MAX_YARNS
+	slot_states[1] = SlotState.READY
+	slot_cooldowns[1] = 0.0
+	slot_yarns[1] = null
+	second_yarn_unlocked.emit()
+	_emit_yarn_status()
 
 ## Kích hoạt cái chết của nhân vật (chạm gai, chuột húc hoặc bị thùng hồi phục nghiền) và reset phòng.
 func die() -> void:
@@ -87,7 +106,7 @@ func _physics_process(delta: float) -> void:
 		return
 	
 	var cooldown_updated: bool = false
-	for i in range(MAX_YARNS):
+	for i in range(unlocked_yarns):
 		if slot_states[i] == SlotState.COOLDOWN:
 			slot_cooldowns[i] -= delta
 			cooldown_updated = true
@@ -138,7 +157,7 @@ func place_yarn() -> void:
 		return
 	
 	var target_slot: int = -1
-	for i in range(MAX_YARNS):
+	for i in range(unlocked_yarns):
 		if slot_states[i] == SlotState.READY:
 			target_slot = i
 			break
@@ -262,6 +281,7 @@ func reset_player(target_pos: Vector2) -> void:
 			y.queue_free()
 	
 	get_tree().call_group("resettable_crates", "reset_crate")
+	get_tree().call_group("resettable_mechanisms", "reset_mechanism")
 	
 	if fsm:
 		fsm.transition_to("idle")
@@ -274,7 +294,7 @@ func _emit_yarn_status() -> void:
 	var ready_count: int = 0
 	var slot_info: Array = []
 	
-	for i in range(MAX_YARNS):
+	for i in range(unlocked_yarns):
 		slot_info.append({
 			"slot": i + 1,
 			"state": slot_states[i],
@@ -283,6 +303,6 @@ func _emit_yarn_status() -> void:
 		if slot_states[i] == SlotState.READY:
 			ready_count += 1
 	
-	yarn_count_changed.emit(placed_count, MAX_YARNS)
+	yarn_count_changed.emit(placed_count, unlocked_yarns)
 	yarn_status_changed.emit(ready_count > 0 and can_place_yarn())
 	yarn_slots_updated.emit(slot_info)

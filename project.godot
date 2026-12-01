@@ -11,14 +11,9 @@ config_version=5
 [application]
 
 config/name="Meoow"
-run/main_scene="uid://cb5y000ktest1"
+run/main_scene="res://scenes/levels/stage_1.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
-
-[autoload]
-
-GameManager="*res://autoload/game_manager.gd"
-AudioManager="*res://autoload/audio_manager.gd"
 
 [display]
 

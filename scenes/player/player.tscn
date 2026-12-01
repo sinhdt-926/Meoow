@@ -16,6 +16,7 @@ size = Vector2(24, 20)
 size = Vector2(18, 14)
 
 [node name="Player" type="CharacterBody2D" unique_id=1803007372]
+z_index = 1
 collision_layer = 2
 collision_mask = 5
 script = ExtResource("1_script")
