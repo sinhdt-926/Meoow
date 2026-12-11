@@ -14,7 +14,7 @@ func physics_update(delta: float) -> void:
 	if player.velocity.y > player.max_fall_speed:
 		player.velocity.y = player.max_fall_speed
 	
-	var input_x: float = _get_input_x()
+	var input_x: float = player.get_move_input_x()
 	player.velocity.x = input_x * player.speed
 	if input_x != 0.0:
 		player.animated_sprite.flip_h = (input_x < 0.0)
@@ -26,12 +26,3 @@ func physics_update(delta: float) -> void:
 			fsm.transition_to("walk")
 		else:
 			fsm.transition_to("idle")
-
-## Lấy hướng nhập từ bàn phím.
-func _get_input_x() -> float:
-	var x: float = 0.0
-	if Input.is_action_pressed("move_left") or Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT):
-		x -= 1.0
-	if Input.is_action_pressed("move_right") or Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
-		x += 1.0
-	return x

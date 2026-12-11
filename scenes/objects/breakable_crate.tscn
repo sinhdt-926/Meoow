@@ -1,19 +1,23 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cc3lrjwraooek"]
 
-[ext_resource type="Script" path="res://scenes/objects/breakable_crate.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/Sewers/32x32/props/crate.png" id="2_tex"]
+[ext_resource type="Script" uid="uid://jojfa7kwvnkq" path="res://scenes/objects/breakable_crate.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://dxhggi4yapnre" path="res://assets/sprites/crate_32x32.png" id="2_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_crate"]
 size = Vector2(32, 32)
 
-[node name="BreakableCrate" type="StaticBody2D"]
+[node name="BreakableCrate" type="StaticBody2D" unique_id=526341509]
 collision_mask = 0
 script = ExtResource("1_script")
+cooldown_border_color = Color(0.98, 0.85, 0.42, 0.95)
+ghost_outline_color = Color(0.92, 0.78, 0.54, 0.34)
+dashes_per_side = null
+dash_fill_ratio = null
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-scale = Vector2(1.8, 2)
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=909490351]
+show_behind_parent = true
+texture_filter = 1
 texture = ExtResource("2_tex")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=924548749]
 shape = SubResource("RectangleShape2D_crate")
-

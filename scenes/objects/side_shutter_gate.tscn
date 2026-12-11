@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/side_shutter_gate.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/shutter_gate_sill.png" id="2_sill"]
+[ext_resource type="Texture2D" path="res://assets/sprites/shutter_gate_slab.png" id="3_slab"]
+[ext_resource type="Texture2D" path="res://assets/sprites/shutter_gate_housing.png" id="4_housing"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gate"]
+size = Vector2(14, 64)
+
+[node name="SideShutterGate" type="StaticBody2D"]
+z_index = 2
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_script")
+
+[node name="SillSprite" type="Sprite2D" parent="."]
+show_behind_parent = true
+z_index = -2
+texture_filter = 1
+position = Vector2(0, 29)
+texture = ExtResource("2_sill")
+
+[node name="SlabSprite" type="Sprite2D" parent="."]
+show_behind_parent = true
+z_index = -1
+texture_filter = 1
+position = Vector2(-8, -24)
+texture = ExtResource("3_slab")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 8, 16, 56)
+
+[node name="HousingSprite" type="Sprite2D" parent="."]
+show_behind_parent = true
+texture_filter = 1
+position = Vector2(0, -30)
+texture = ExtResource("4_housing")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_gate")

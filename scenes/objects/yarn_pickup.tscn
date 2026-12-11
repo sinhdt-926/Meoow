@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/yarn_pickup.gd" id="1_script"]
+[ext_resource type="SpriteFrames" uid="uid://ch3lfciq7apdj" path="res://assets/sprites/yarn_frames.tres" id="2_frames"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pickup"]
+radius = 12.0
+
+[node name="YarnPickup" type="Area2D"]
+z_index = 2
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(0.552, 0.552)
+sprite_frames = ExtResource("2_frames")
+animation = &"idle_orange"
+autoplay = "idle_orange"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_pickup")
