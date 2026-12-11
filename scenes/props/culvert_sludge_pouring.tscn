@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cet5u4k0r1432"]
 
-[ext_resource type="Texture2D" uid="uid://c2c65vw6xpiik" path="res://assets/Sewers/32x32/animations/objects/culvert_sludge_pouring.png" id="1_pl0qo"]
+[ext_resource type="Texture2D" path="res://assets/sprites/culvert_sludge_pouring.png" id="1_pl0qo"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wtsjf"]
 atlas = ExtResource("1_pl0qo")
