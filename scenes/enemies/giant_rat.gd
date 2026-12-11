@@ -94,8 +94,8 @@ func _ready() -> void:
 
 func _connect_player_reset() -> void:
 	var player: CatPlayer = get_player()
-	if player and not player.died.is_connected(reset_enemy):
-		player.died.connect(reset_enemy)
+	if player and not player.respawn_reset.is_connected(reset_enemy):
+		player.respawn_reset.connect(reset_enemy)
 
 ## Tạm dừng vật lý ngắn để tạo cảm giác va chạm/khựng mạnh.
 func apply_hit_stop(duration: float = 4.0 / 60.0) -> void:
@@ -228,7 +228,7 @@ func can_see_player() -> bool:
 		return false
 	
 	var player: CatPlayer = get_player()
-	if player == null:
+	if player == null or player.is_dying():
 		return false
 	
 	# 1. Lọc nhanh theo vùng nhìn: phía trước tới sight_range, phía sau tới back_awareness_range,

@@ -129,12 +129,12 @@ func _connect_player_reset() -> void:
 	if not root:
 		return
 	var player: CatPlayer = _find_player_recursive(root)
-	if player and not player.died.is_connected(_on_player_died):
-		player.died.connect(_on_player_died)
+	if player and not player.respawn_reset.is_connected(_on_player_respawn_reset):
+		player.respawn_reset.connect(_on_player_respawn_reset)
 
 
-func _on_player_died() -> void:
-	call_deferred("reset_mechanism")
+func _on_player_respawn_reset() -> void:
+	reset_mechanism()
 
 
 func _find_player_recursive(node: Node) -> CatPlayer:

@@ -77,8 +77,8 @@ func _ready() -> void:
 		_player.yarn_placed.connect(_on_player_yarn_placed)
 	if not _player.yarn_detonated.is_connected(_on_player_yarn_detonated):
 		_player.yarn_detonated.connect(_on_player_yarn_detonated)
-	if not _player.died.is_connected(_on_player_died):
-		_player.died.connect(_on_player_died)
+	if not _player.respawn_reset.is_connected(_on_player_respawn_reset):
+		_player.respawn_reset.connect(_on_player_respawn_reset)
 	
 	call_deferred("_start_intro_sequence")
 
@@ -384,7 +384,7 @@ func _on_player_yarn_detonated() -> void:
 		_pop_current_and_advance(Step.DONE)
 
 
-func _on_player_died() -> void:
+func _on_player_respawn_reset() -> void:
 	# Không bao giờ phát lại intro khi người chơi hồi sinh; chỉ bám lại vị trí mới sau reset.
 	if _player and is_instance_valid(_player):
 		call_deferred("_resync_anchor_after_respawn")

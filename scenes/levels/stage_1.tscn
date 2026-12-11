@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/rat_wall_switch.tscn" id="12_rat_switch"]
 [ext_resource type="PackedScene" path="res://scenes/objects/yarn_pickup.tscn" id="13_yarn_pickup"]
 [ext_resource type="PackedScene" path="res://scenes/ui/intro_tutorial.tscn" id="14_intro_tutorial"]
+[ext_resource type="PackedScene" path="res://scenes/ui/screen_curtain.tscn" id="15_screen_curtain"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wtsjf"]
 atlas = ExtResource("9_qij6w")
@@ -203,3 +204,5 @@ position = Vector2(1652, 482)
 [node name="IntroTutorial" parent="." instance=ExtResource("14_intro_tutorial")]
 player_path = NodePath("../Player")
 camera_path = NodePath("../Camera2D")
+
+[node name="ScreenCurtain" parent="." instance=ExtResource("15_screen_curtain")]
