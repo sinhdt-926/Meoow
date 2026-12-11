@@ -338,7 +338,7 @@ func _handle_respawn_overlap_crush() -> CatPlayer:
 	return crushed_player
 
 
-## Đặt lại thùng về trạng thái nguyên vẹn ban đầu (gọi khi Mèo chết hoặc nhấn R reset phòng).
+## Đặt lại thùng về trạng thái nguyên vẹn ban đầu (gọi khi Mèo hồi sinh tại Checkpoint).
 func reset_crate() -> void:
 	_break_generation += 1
 	_kill_active_tween()

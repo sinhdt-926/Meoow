@@ -2,6 +2,22 @@
 
 [ext_resource type="Texture2D" uid="uid://b35b2gngubog8" path="res://assets/sprites/cat_spritesheet.png" id="1_sheet"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_blink0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_blink1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_blink2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(160, 0, 32, 32)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_die0"]
 atlas = ExtResource("1_sheet")
 region = Rect2(0, 64, 32, 32)
@@ -18,10 +34,6 @@ region = Rect2(64, 64, 32, 32)
 atlas = ExtResource("1_sheet")
 region = Rect2(96, 64, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_idle0"]
-atlas = ExtResource("1_sheet")
-region = Rect2(0, 0, 32, 32)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_idle1"]
 atlas = ExtResource("1_sheet")
 region = Rect2(32, 0, 32, 32)
@@ -29,18 +41,6 @@ region = Rect2(32, 0, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_idle2"]
 atlas = ExtResource("1_sheet")
 region = Rect2(64, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_blink0"]
-atlas = ExtResource("1_sheet")
-region = Rect2(96, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_blink1"]
-atlas = ExtResource("1_sheet")
-region = Rect2(128, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_blink2"]
-atlas = ExtResource("1_sheet")
-region = Rect2(160, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_walk0"]
 atlas = ExtResource("1_sheet")
@@ -84,7 +84,7 @@ animations = [{
 "duration": 0.8,
 "texture": SubResource("AtlasTexture_idle0")
 }],
-"loop": false,
+"loop": 0,
 "name": &"blink",
 "speed": 8.0
 }, {
@@ -101,7 +101,7 @@ animations = [{
 "duration": 0.6,
 "texture": SubResource("AtlasTexture_die3")
 }],
-"loop": false,
+"loop": 0,
 "name": &"die",
 "speed": 10.0
 }, {
@@ -109,7 +109,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_die0")
 }],
-"loop": false,
+"loop": 0,
 "name": &"fall_intro",
 "speed": 5.0
 }, {
@@ -123,7 +123,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_idle2")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 5.0
 }, {
@@ -131,7 +131,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_die1")
 }],
-"loop": false,
+"loop": 0,
 "name": &"splat",
 "speed": 5.0
 }, {
@@ -154,7 +154,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_walk5")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk",
 "speed": 8.0
 }]

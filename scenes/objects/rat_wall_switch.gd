@@ -80,7 +80,6 @@ func _ready() -> void:
 		return
 	
 	add_to_group("blast_receivers")
-	add_to_group("resettable_mechanisms")
 	collision_layer = 1
 	collision_mask = 0
 	_setup_flash_material()
@@ -264,7 +263,7 @@ func _release_switch(instant: bool) -> void:
 		wire_drawer.queue_redraw()
 
 
-## Reset nút về trạng thái chờ ban đầu (khi mèo chết hoặc nhấn R).
+## Reset nút về trạng thái chờ ban đầu (khi mèo hồi sinh tại Checkpoint).
 func reset_mechanism() -> void:
 	_retrigger_guard_timer = 0.0
 	_release_switch(true)

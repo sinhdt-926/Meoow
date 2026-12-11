@@ -1,7 +1,7 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://je4yu1f1ykv7"]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/tutorial_bubble.png" id="1_idle"]
-[ext_resource type="Texture2D" path="res://assets/sprites/tutorial_bubble_pop.png" id="2_pop"]
+[ext_resource type="Texture2D" uid="uid://bwrfqccynvn2j" path="res://assets/sprites/tutorial_bubble.png" id="1_idle"]
+[ext_resource type="Texture2D" uid="uid://bsh4fd7e02abk" path="res://assets/sprites/tutorial_bubble_pop.png" id="2_pop"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pop0"]
 atlas = ExtResource("2_pop")
@@ -29,7 +29,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("1_idle")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 5.0
 }, {
@@ -49,7 +49,7 @@ animations = [{
 "duration": 0.8,
 "texture": SubResource("AtlasTexture_pop4")
 }],
-"loop": false,
+"loop": 0,
 "name": &"pop",
 "speed": 22.0
 }]

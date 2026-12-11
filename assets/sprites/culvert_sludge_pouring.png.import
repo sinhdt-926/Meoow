@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b3rwcdm800vrq"
-path="res://.godot/imported/giant_rat_ref_clean.png-95cf1051d93dfaa51aa60bac6922c58c.ctex"
+uid="uid://bycotfghinp42"
+path="res://.godot/imported/culvert_sludge_pouring.png-d5598fffe245c852fec369f7f12432c9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/giant_rat_ref_clean.png"
-dest_files=["res://.godot/imported/giant_rat_ref_clean.png-95cf1051d93dfaa51aa60bac6922c58c.ctex"]
+source_file="res://assets/sprites/culvert_sludge_pouring.png"
+dest_files=["res://.godot/imported/culvert_sludge_pouring.png-d5598fffe245c852fec369f7f12432c9.ctex"]
 
 [params]
 

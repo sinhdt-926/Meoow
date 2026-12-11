@@ -1,6 +1,6 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://caejjhtorq7fk"]
 
-[ext_resource type="Texture2D" path="res://assets/Sewers/32x32/animations/fx/landing_dust.png" id="1_dust"]
+[ext_resource type="Texture2D" uid="uid://bpjtaftk0oc6e" path="res://assets/Sewers/32x32/animations/fx/landing_dust.png" id="1_dust"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_d0"]
 atlas = ExtResource("1_dust")
@@ -89,7 +89,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_d11")
 }],
-"loop": false,
+"loop": 0,
 "name": &"puff",
 "speed": 22.0
 }]

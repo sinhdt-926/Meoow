@@ -5,107 +5,14 @@
 [ext_resource type="TileSet" uid="uid://cr2puo0jhircr" path="res://assets/tileset/tileset_terrain.tres" id="4_terrain"]
 [ext_resource type="TileSet" uid="uid://pdqyp76l37vm" path="res://assets/tileset/tileset_background.tres" id="5_background"]
 [ext_resource type="TileSet" uid="uid://b4q515v7h51sh" path="res://assets/tileset/tileset_hazards.tres" id="7_hazards"]
-[ext_resource type="PackedScene" uid="uid://cet5u4k0r1432" path="res://scenes/props/culvent_sludge_pouring.tscn" id="7_wtsjf"]
+[ext_resource type="PackedScene" uid="uid://cet5u4k0r1432" path="res://scenes/props/culvert_sludge_pouring.tscn" id="7_wtsjf"]
 [ext_resource type="PackedScene" uid="uid://coosdb88as8f3" path="res://scenes/enemies/giant_rat.tscn" id="9_h3xc6"]
-[ext_resource type="Texture2D" uid="uid://c2c65vw6xpiik" path="res://assets/Sewers/32x32/animations/objects/culvert_sludge_pouring.png" id="9_qij6w"]
 [ext_resource type="TileSet" uid="uid://qpskrgu6hasd" path="res://assets/tileset/tileset_interactables.tres" id="10_interactables"]
 [ext_resource type="PackedScene" path="res://scenes/objects/side_shutter_gate.tscn" id="11_shutter_gate"]
 [ext_resource type="PackedScene" path="res://scenes/objects/rat_wall_switch.tscn" id="12_rat_switch"]
 [ext_resource type="PackedScene" path="res://scenes/objects/yarn_pickup.tscn" id="13_yarn_pickup"]
 [ext_resource type="PackedScene" path="res://scenes/ui/intro_tutorial.tscn" id="14_intro_tutorial"]
 [ext_resource type="PackedScene" path="res://scenes/ui/screen_curtain.tscn" id="15_screen_curtain"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wtsjf"]
-atlas = ExtResource("9_qij6w")
-region = Rect2(0, 0, 80, 86)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rnaij"]
-atlas = ExtResource("9_qij6w")
-region = Rect2(80, 0, 80, 86)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_h3xc6"]
-atlas = ExtResource("9_qij6w")
-region = Rect2(160, 0, 80, 86)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_s36qc"]
-atlas = ExtResource("9_qij6w")
-region = Rect2(240, 0, 80, 86)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6qxox"]
-atlas = ExtResource("9_qij6w")
-region = Rect2(320, 0, 80, 86)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_gthg3"]
-atlas = ExtResource("9_qij6w")
-region = Rect2(400, 0, 80, 86)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ntc4i"]
-atlas = ExtResource("9_qij6w")
-region = Rect2(480, 0, 80, 86)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_u0xbq"]
-atlas = ExtResource("9_qij6w")
-region = Rect2(560, 0, 80, 86)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_pln1h"]
-atlas = ExtResource("9_qij6w")
-region = Rect2(640, 0, 80, 86)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8gixj"]
-atlas = ExtResource("9_qij6w")
-region = Rect2(720, 0, 80, 86)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hf2sn"]
-atlas = ExtResource("9_qij6w")
-region = Rect2(800, 0, 80, 86)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qq5q4"]
-atlas = ExtResource("9_qij6w")
-region = Rect2(880, 0, 80, 86)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_14cdr"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_wtsjf")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rnaij")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_h3xc6")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_s36qc")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6qxox")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_gthg3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ntc4i")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_u0xbq")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_pln1h")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8gixj")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hf2sn")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qq5q4")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 12.0
-}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_patrol_zone"]
 size = Vector2(224, 41)
@@ -156,7 +63,6 @@ tile_set = ExtResource("10_interactables")
 
 [node name="AnimatedSprite2D" parent="." unique_id=1294698505 instance=ExtResource("7_wtsjf")]
 position = Vector2(962, -62.000004)
-sprite_frames = SubResource("SpriteFrames_14cdr")
 frame_progress = 0.0
 
 [node name="PatrolZone" type="Area2D" parent="." unique_id=482362500]
@@ -187,7 +93,6 @@ patrol_zone = NodePath("../PatrolZone2")
 [node name="AnimatedSprite2D2" parent="." unique_id=2067240107 instance=ExtResource("7_wtsjf")]
 position = Vector2(2862, -139)
 scale = Vector2(1.6187513, 1.6187515)
-sprite_frames = SubResource("SpriteFrames_14cdr")
 frame_progress = 0.0
 
 [node name="SideShutterGate" parent="." unique_id=930357246 instance=ExtResource("11_shutter_gate")]

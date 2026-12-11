@@ -261,7 +261,7 @@ func on_blast_hit(blast_origin: Vector2) -> void:
 	apply_hit_stop(4.0 / 60.0)
 	fsm.transition_to("hit", {"knock_dir": knock_dir})
 
-## Kích hoạt trạng thái chết (khi chạm nước độc, bẫy điện hoặc môi trường nguy hiểm).
+## Kích hoạt trạng thái chết (khi chạm nước độc hoặc bẫy môi trường nguy hiểm).
 func die() -> void:
 	if is_dead:
 		return

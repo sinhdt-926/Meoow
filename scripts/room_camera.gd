@@ -9,8 +9,8 @@ enum TransitionMode {
 @export_group("Target & Dimensions")
 ## Đối tượng camera theo dõi (mặc định tự tìm Player trong scene)
 @export var target: Node2D
-## Kích thước của 1 khung phòng (384x216 tương ứng viewport 1152x648 với zoom 3x)
-@export var room_size: Vector2 = Vector2(384, 216)
+## Kích thước của 1 khung phòng (384x232 ứng với lưới phòng Stage 1 ở zoom 3x)
+@export var room_size: Vector2 = Vector2(384, 232)
 ## Điểm gốc của hệ toạ độ lưới phòng
 @export var grid_origin: Vector2 = Vector2.ZERO
 
@@ -75,7 +75,7 @@ func _get_desired_room(pos: Vector2) -> Vector2i:
 func _on_room_boundary_crossed(new_room: Vector2i) -> void:
 	var old_room: Vector2i = current_room
 	
-	# Nếu khoảng cách phòng nhảy vọt (do player bấm R reset hoặc teleport)
+	# Nếu khoảng cách phòng nhảy vọt (do hồi sinh về checkpoint hoặc teleport)
 	# thì luôn snap ngay lập tức, không trượt qua nhiều phòng
 	var room_diff: Vector2i = (new_room - current_room).abs()
 	if room_diff.x > 1 or room_diff.y > 1:
