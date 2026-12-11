@@ -63,7 +63,6 @@ func _ready() -> void:
 		queue_redraw()
 		return
 	
-	add_to_group("resettable_mechanisms")
 	collision_layer = 1
 	collision_mask = 0
 	set_physics_process(true)
@@ -212,7 +211,7 @@ func _handle_close_overlap() -> void:
 				collider.cancel_by_crush()
 
 
-## Reset cửa về trạng thái đóng kín ban đầu (khi mèo chết hoặc bấm phím R).
+## Reset cửa về trạng thái đóng kín ban đầu (khi mèo hồi sinh tại Checkpoint).
 func reset_mechanism() -> void:
 	_slam_shake_timer = 0.0
 	close_gate(true)

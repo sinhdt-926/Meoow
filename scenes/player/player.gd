@@ -65,9 +65,6 @@ var can_move_right: bool = true
 var can_place_yarn_input: bool = true
 var can_detonate_yarn_input: bool = true
 
-signal yarn_status_changed(can_place: bool)
-signal yarn_count_changed(current_count: int, max_count: int)
-signal yarn_slots_updated(slot_data: Array)
 signal second_yarn_unlocked
 signal yarn_placed(yarn: YarnBomb)
 signal yarn_detonated
@@ -78,8 +75,9 @@ signal respawn_reset
 ## Phát khi màn hình mở hoàn toàn và người chơi lấy lại quyền điều khiển (sau Pha 4 - Opening).
 signal respawn_completed
 
-## Thiết lập va chạm sàn và phát trạng thái slot ban đầu.
+## Thiết lập nhóm, va chạm sàn và vị trí hồi sinh mặc định.
 func _ready() -> void:
+	add_to_group("player")
 	collision_layer = 2
 	collision_mask = 5
 	floor_stop_on_slope = true
@@ -90,7 +88,6 @@ func _ready() -> void:
 		_base_sprite_pos = animated_sprite.position
 	if hurtbox:
 		hurtbox.body_entered.connect(_on_hurtbox_body_entered)
-	_emit_yarn_status()
 
 func _on_hurtbox_body_entered(_body: Node2D) -> void:
 	die()
@@ -111,7 +108,6 @@ func unlock_second_yarn() -> void:
 	slot_cooldowns[1] = 0.0
 	slot_yarns[1] = null
 	second_yarn_unlocked.emit()
-	_emit_yarn_status()
 
 ## Kích hoạt chu trình chết 4 giai đoạn: Death -> Closing -> Respawn -> Opening.
 func die() -> void:
@@ -271,18 +267,12 @@ func _physics_process(delta: float) -> void:
 		hit_stop_timer -= delta
 		return
 	
-	var cooldown_updated: bool = false
 	for i in range(unlocked_yarns):
 		if slot_states[i] == SlotState.COOLDOWN:
 			slot_cooldowns[i] -= delta
-			cooldown_updated = true
 			if slot_cooldowns[i] <= 0.0:
 				slot_cooldowns[i] = 0.0
 				slot_states[i] = SlotState.READY
-				cooldown_updated = true
-	
-	if cooldown_updated:
-		_emit_yarn_status()
 
 ## Bật hoặc tắt nhanh toàn bộ 4 phím điều khiển của nhân vật.
 func set_all_controls_enabled(enabled: bool) -> void:
@@ -378,7 +368,6 @@ func place_yarn() -> void:
 	
 	yarn.exploded.connect(_on_yarn_exploded.bind(yarn))
 	yarn_placed.emit(yarn)
-	_emit_yarn_status()
 
 ## Kích nổ quả len được đặt sớm nhất theo quy tắc FIFO và chuyển slot tương ứng sang trạng thái hồi chiêu.
 func detonate_yarn() -> void:
@@ -399,7 +388,6 @@ func detonate_yarn() -> void:
 	
 	active_yarn_queue.remove_at(0)
 	_update_yarn_badges()
-	_emit_yarn_status()
 	
 	yarn_to_detonate.detonate()
 	yarn_detonated.emit()
@@ -415,7 +403,6 @@ func _on_yarn_exploded(yarn: YarnBomb) -> void:
 			slot_states[i] = SlotState.COOLDOWN
 			slot_cooldowns[i] = YARN_COOLDOWN_TIME
 			slot_yarns[i] = null
-			_emit_yarn_status()
 			break
 
 ## Cập nhật lại số thứ tự hiển thị của các quả len đang có trên bản đồ theo thứ tự hàng đợi.
@@ -480,24 +467,3 @@ func reset_player(target_pos: Vector2, keep_locked: bool = false) -> void:
 	
 	if fsm:
 		fsm.transition_to("idle")
-	
-	_emit_yarn_status()
-
-## Phát các tín hiệu cập nhật trạng thái slot, số lượng len và khả năng đặt len cho giao diện người dùng.
-func _emit_yarn_status() -> void:
-	var placed_count: int = active_yarn_queue.size()
-	var ready_count: int = 0
-	var slot_info: Array = []
-	
-	for i in range(unlocked_yarns):
-		slot_info.append({
-			"slot": i + 1,
-			"state": slot_states[i],
-			"cooldown": slot_cooldowns[i]
-		})
-		if slot_states[i] == SlotState.READY:
-			ready_count += 1
-	
-	yarn_count_changed.emit(placed_count, unlocked_yarns)
-	yarn_status_changed.emit(ready_count > 0 and can_place_yarn())
-	yarn_slots_updated.emit(slot_info)
