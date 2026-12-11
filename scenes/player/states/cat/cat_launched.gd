@@ -30,7 +30,7 @@ func _is_blocked_by_terrain_wall(body: CharacterBody2D, dir: float, ignore_body:
 
 ## Xử lý quỹ đạo bay: cho phép điều khiển lượn ngang trên không khi bật nảy cao (BombJump), hoặc bay ngang không trọng lực khi Dash mạnh (BombDash).
 func physics_update(delta: float) -> void:
-	var input_x: float = _get_input_x()
+	var input_x: float = player.get_move_input_x()
 	var is_dashing: bool = abs(player.dash_hsp) > player.speed
 	
 	# 1. Đang chịu xung lực phóng ngang cực mạnh (BombDash vượt hố)
@@ -145,12 +145,3 @@ func physics_update(delta: float) -> void:
 						collider.dash_hsp = player.dash_hsp
 						collider.velocity.x = player.dash_hsp
 						collider.velocity.y = 0.0
-
-## Lấy hướng nhập từ bàn phím.
-func _get_input_x() -> float:
-	var x: float = 0.0
-	if Input.is_action_pressed("move_left") or Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT):
-		x -= 1.0
-	if Input.is_action_pressed("move_right") or Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
-		x += 1.0
-	return x

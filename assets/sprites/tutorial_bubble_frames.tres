@@ -1,0 +1,55 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/tutorial_bubble.png" id="1_idle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tutorial_bubble_pop.png" id="2_pop"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pop0"]
+atlas = ExtResource("2_pop")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pop1"]
+atlas = ExtResource("2_pop")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pop2"]
+atlas = ExtResource("2_pop")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pop3"]
+atlas = ExtResource("2_pop")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pop4"]
+atlas = ExtResource("2_pop")
+region = Rect2(96, 0, 24, 24)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_idle")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.7,
+"texture": SubResource("AtlasTexture_pop0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pop1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pop2")
+}, {
+"duration": 0.9,
+"texture": SubResource("AtlasTexture_pop3")
+}, {
+"duration": 0.8,
+"texture": SubResource("AtlasTexture_pop4")
+}],
+"loop": false,
+"name": &"pop",
+"speed": 22.0
+}]

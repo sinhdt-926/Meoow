@@ -53,9 +53,11 @@ func transition_to(target_state_name: String, msg: Dictionary = {}) -> void:
 	
 	state_changed.emit(old_name, current_state_name)
 
-## Ủy quyền cập nhật vật lý cho trạng thái đang kích hoạt (bỏ qua nếu actor đang bị HitStop dừng hình).
+## Ủy quyền cập nhật vật lý cho trạng thái đang kích hoạt (bỏ qua nếu actor đang HitStop hoặc bị khóa intro).
 func _physics_process(delta: float) -> void:
 	if actor and "hit_stop_timer" in actor and actor.hit_stop_timer > 0.0:
+		return
+	if actor and "intro_locked" in actor and actor.intro_locked:
 		return
 	if current_state:
 		current_state.physics_update(delta)
@@ -64,10 +66,14 @@ func _physics_process(delta: float) -> void:
 func _process(delta: float) -> void:
 	if actor and "hit_stop_timer" in actor and actor.hit_stop_timer > 0.0:
 		return
+	if actor and "intro_locked" in actor and actor.intro_locked:
+		return
 	if current_state:
 		current_state.update(delta)
 
 ## Ủy quyền bắt sự kiện input cho trạng thái đang kích hoạt.
 func _unhandled_input(event: InputEvent) -> void:
+	if actor and "intro_locked" in actor and actor.intro_locked:
+		return
 	if current_state:
 		current_state.handle_input(event)

@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/side_shutter_gate.tscn" id="11_shutter_gate"]
 [ext_resource type="PackedScene" path="res://scenes/objects/rat_wall_switch.tscn" id="12_rat_switch"]
 [ext_resource type="PackedScene" path="res://scenes/objects/yarn_pickup.tscn" id="13_yarn_pickup"]
+[ext_resource type="PackedScene" path="res://scenes/ui/intro_tutorial.tscn" id="14_intro_tutorial"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wtsjf"]
 atlas = ExtResource("9_qij6w")
@@ -149,7 +150,7 @@ tile_map_data = PackedByteArray("AAAcAP//BQAAAAAAAAAdAP//BQAAAAAAAAAeAP//BQAAAAA
 tile_set = ExtResource("7_hazards")
 
 [node name="InteractablesLayer" type="TileMapLayer" parent="Node2D" unique_id=1968758683]
-tile_map_data = PackedByteArray("AAA/AAEAAAAAAAAAAgBAAAEAAAAAAAAAAgBBAAEAAAAAAAAAAgBCAAEAAAAAAAAAAgA3AAQAAAAAAAAAAgA3AAUAAAAAAAAAAgA4AAQAAAAAAAAAAgA4AAUAAAAAAAAAAgBrAP3/AAAAAAAAAQBrAP7/AAAAAAAAAQAyABIAAAAAAAAAAQAzABIAAAAAAAAAAQAzABMAAAAAAAAAAQAyABMAAAAAAAAAAQAyABEAAAAAAAAAAQAzABEAAAAAAAAAAQB/APv/AAAAAAAAAQB/APr/AAAAAAAAAQB/APn/AAAAAAAAAQCCAP3/AAAAAAAAAgCCAP7/AAAAAAAAAgAuABMAAAAAAAAAAwB4APr/AAAAAAAAAwAaAP3/AAAAAAAAAwAQAAQAAAAAAAAAAwA=")
+tile_map_data = PackedByteArray("AAA/AAEAAAAAAAAAAgBAAAEAAAAAAAAAAgBBAAEAAAAAAAAAAgBCAAEAAAAAAAAAAgA3AAQAAAAAAAAAAgA3AAUAAAAAAAAAAgA4AAQAAAAAAAAAAgA4AAUAAAAAAAAAAgBrAP3/AAAAAAAAAQBrAP7/AAAAAAAAAQAyABIAAAAAAAAAAQAzABIAAAAAAAAAAQAzABMAAAAAAAAAAQAyABMAAAAAAAAAAQAyABEAAAAAAAAAAQAzABEAAAAAAAAAAQB/APv/AAAAAAAAAQB/APr/AAAAAAAAAQB/APn/AAAAAAAAAQCCAP3/AAAAAAAAAgCCAP7/AAAAAAAAAgAuABMAAAAAAAAAAwB4APr/AAAAAAAAAwAaAP3/AAAAAAAAAwBUAPv/AAAAAAAAAwA=")
 tile_set = ExtResource("10_interactables")
 
 [node name="AnimatedSprite2D" parent="." unique_id=1294698505 instance=ExtResource("7_wtsjf")]
@@ -198,3 +199,7 @@ target_gates = [NodePath("../SideShutterGate")]
 
 [node name="YarnPickup" parent="." unique_id=78675412 instance=ExtResource("13_yarn_pickup")]
 position = Vector2(1652, 482)
+
+[node name="IntroTutorial" parent="." instance=ExtResource("14_intro_tutorial")]
+player_path = NodePath("../Player")
+camera_path = NodePath("../Camera2D")

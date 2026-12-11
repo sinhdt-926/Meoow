@@ -40,11 +40,20 @@ var hit_stop_timer: float = 0.0
 var _spawn_position: Vector2 = Vector2.ZERO
 var _is_dying: bool = false
 
+## Khóa toàn bộ xử lý điều khiển/FSM trong lúc chạy đoạn animation mở đầu.
+var intro_locked: bool = false
+## Mở khóa từng phím điều khiển (dùng cho tutorial tuần tự A -> D -> Chuột trái -> Chuột phải).
+var can_move_left: bool = true
+var can_move_right: bool = true
+var can_place_yarn_input: bool = true
+var can_detonate_yarn_input: bool = true
+
 signal yarn_status_changed(can_place: bool)
 signal yarn_count_changed(current_count: int, max_count: int)
 signal yarn_slots_updated(slot_data: Array)
 signal second_yarn_unlocked
-signal meow_emitted(origin_position: Vector2)
+signal yarn_placed(yarn: YarnBomb)
+signal yarn_detonated
 signal died
 
 ## Thiết lập va chạm sàn và phát trạng thái slot ban đầu.
@@ -118,25 +127,34 @@ func _physics_process(delta: float) -> void:
 	if cooldown_updated:
 		_emit_yarn_status()
 
-## Bắt sự kiện bàn phím/chuột để kích hoạt nhả len (Z) hoặc kích nổ (X).
+## Bật hoặc tắt nhanh toàn bộ 4 phím điều khiển của nhân vật.
+func set_all_controls_enabled(enabled: bool) -> void:
+	can_move_left = enabled
+	can_move_right = enabled
+	can_place_yarn_input = enabled
+	can_detonate_yarn_input = enabled
+
+## Trả về hướng di chuyển ngang theo 2 phím A / D (tôn trọng khóa intro và khóa từng phím).
+func get_move_input_x() -> float:
+	if intro_locked:
+		return 0.0
+	var x: float = 0.0
+	if can_move_left and Input.is_action_pressed("move_left"):
+		x -= 1.0
+	if can_move_right and Input.is_action_pressed("move_right"):
+		x += 1.0
+	return x
+
+## Bắt sự kiện chuột để kích hoạt đặt len (Chuột trái) hoặc kích nổ (Chuột phải).
 func _input(event: InputEvent) -> void:
-	var is_place_click: bool = false
-	if event.is_action_pressed("place_yarn") or (event is InputEventKey and event.is_pressed() and not event.is_echo() and event.keycode == KEY_Z):
-		is_place_click = true
-	elif event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
-		is_place_click = true
+	if intro_locked:
+		return
 	
-	if is_place_click:
+	if can_place_yarn_input and event.is_action_pressed("place_yarn"):
 		place_yarn()
 		return
 	
-	var is_detonate_click: bool = false
-	if event.is_action_pressed("detonate_yarn") or (event is InputEventKey and event.is_pressed() and not event.is_echo() and event.keycode == KEY_X):
-		is_detonate_click = true
-	elif event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_RIGHT:
-		is_detonate_click = true
-	
-	if is_detonate_click:
+	if can_detonate_yarn_input and event.is_action_pressed("detonate_yarn"):
 		detonate_yarn()
 
 ## Kiểm tra xem nhân vật có đủ điều kiện đứng trên sàn hoặc đứng trên đỉnh một cuộn len khác để đặt len hay không.
@@ -202,6 +220,7 @@ func place_yarn() -> void:
 	_update_yarn_badges()
 	
 	yarn.exploded.connect(_on_yarn_exploded.bind(yarn))
+	yarn_placed.emit(yarn)
 	_emit_yarn_status()
 
 ## Kích nổ quả len được đặt sớm nhất theo quy tắc FIFO và chuyển slot tương ứng sang trạng thái hồi chiêu.
@@ -226,6 +245,7 @@ func detonate_yarn() -> void:
 	_emit_yarn_status()
 	
 	yarn_to_detonate.detonate()
+	yarn_detonated.emit()
 
 ## Xử lý dọn dẹp hàng đợi và slot khi một quả len kết thúc vụ nổ.
 func _on_yarn_exploded(yarn: YarnBomb) -> void:

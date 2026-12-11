@@ -1,0 +1,95 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Sewers/32x32/animations/fx/landing_dust.png" id="1_dust"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d0"]
+atlas = ExtResource("1_dust")
+region = Rect2(0, 0, 28, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d1"]
+atlas = ExtResource("1_dust")
+region = Rect2(28, 0, 28, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2"]
+atlas = ExtResource("1_dust")
+region = Rect2(56, 0, 28, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d3"]
+atlas = ExtResource("1_dust")
+region = Rect2(84, 0, 28, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d4"]
+atlas = ExtResource("1_dust")
+region = Rect2(112, 0, 28, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d5"]
+atlas = ExtResource("1_dust")
+region = Rect2(140, 0, 28, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d6"]
+atlas = ExtResource("1_dust")
+region = Rect2(168, 0, 28, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d7"]
+atlas = ExtResource("1_dust")
+region = Rect2(196, 0, 28, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d8"]
+atlas = ExtResource("1_dust")
+region = Rect2(224, 0, 28, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d9"]
+atlas = ExtResource("1_dust")
+region = Rect2(252, 0, 28, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d10"]
+atlas = ExtResource("1_dust")
+region = Rect2(280, 0, 28, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d11"]
+atlas = ExtResource("1_dust")
+region = Rect2(308, 0, 28, 14)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d9")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d10")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d11")
+}],
+"loop": false,
+"name": &"puff",
+"speed": 22.0
+}]
